@@ -3,7 +3,7 @@
 @section('content')
 <h1 class="text-xl font-bold mb-4">Tambah Barang</h1>
 
-<form action="{{ route('barang.store') }}" method="POST" class="bg-white p-4 rounded shadow space-y-4">
+<form action="{{ route('barang.store') }}" method="POST" enctype="multipart/form-data" class="bg-white p-4 rounded shadow space-y-4">
     @csrf
 
     <div>
@@ -59,6 +59,13 @@
             @endforeach
         </select>
         @error('status') <p class="text-red-600 text-sm">{{ $message }}</p> @enderror
+    </div>
+
+    <div>
+        <label class="block font-medium">Foto Barang (opsional)</label>
+        <input type="file" name="foto" accept="image/*" class="w-full border rounded p-2">
+        <p class="text-gray-500 text-xs mt-1">Format jpg, jpeg, png, webp. Maksimal 2 MB.</p>
+        @error('foto') <p class="text-red-600 text-sm">{{ $message }}</p> @enderror
     </div>
 
     <div class="flex gap-2">
