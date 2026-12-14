@@ -2,22 +2,33 @@
 
 namespace Database\Seeders;
 
-use App\Models\Kategori;
+use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $data = [
-            ['nama_kategori' => 'Komputer & Laptop', 'deskripsi' => 'Laptop dan PC praktik'],
-            ['nama_kategori' => 'Perangkat Jaringan', 'deskripsi' => 'Router, switch, access point'],
-            ['nama_kategori' => 'Alat Perkabelan', 'deskripsi' => 'Kabel LAN, crimping tool'],
-            ['nama_kategori' => 'Multimedia', 'deskripsi' => 'Proyektor dan perangkat presentasi'],
-        ];
+        User::updateOrCreate(['email' => 'laboran@simlab.test'], [
+            'nis_nip' => '198001012005011001',
+            'name' => 'Laboran RPL',
+            'password' => Hash::make('password'),
+            'role' => 'laboran',
+        ]);
 
-        foreach ($data as $item) {
-            Kategori::create($item);
-        }
+        User::updateOrCreate(['email' => 'siswa1@simlab.test'], [
+            'nis_nip' => '2024001',
+            'name' => 'Siswa Satu',
+            'password' => Hash::make('password'),
+            'role' => 'siswa',
+        ]);
+
+        User::updateOrCreate(['email' => 'siswa2@simlab.test'], [
+            'nis_nip' => '2024002',
+            'name' => 'Siswa Dua',
+            'password' => Hash::make('password'),
+            'role' => 'siswa',
+        ]);
     }
 }
