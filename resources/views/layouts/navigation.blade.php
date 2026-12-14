@@ -15,6 +15,18 @@
                         <x-nav-link :href="route('barang.index')" :active="request()->routeIs('barang.*')">
                             Inventaris Barang
                         </x-nav-link>
+                        <x-nav-link :href="url('/admin/peminjaman')" :active="request()->is('admin/peminjaman*')">
+                            Peminjaman
+                        </x-nav-link>
+                    @endif
+
+                    @if(auth()->user()->role === 'siswa')
+                        <x-nav-link :href="route('katalog.index')" :active="request()->routeIs('katalog.*')">
+                            Katalog
+                        </x-nav-link>
+                        <x-nav-link :href="route('riwayat.index')" :active="request()->routeIs('riwayat.*')">
+                            Riwayat Pinjam
+                        </x-nav-link>
                     @endif
                 </div>
             </div>
@@ -60,6 +72,18 @@
             @if(auth()->user()->role === 'laboran')
                 <x-responsive-nav-link :href="route('barang.index')" :active="request()->routeIs('barang.*')">
                     Inventaris Barang
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="url('/admin/peminjaman')" :active="request()->is('admin/peminjaman*')">
+                    Peminjaman
+                </x-responsive-nav-link>
+            @endif
+
+            @if(auth()->user()->role === 'siswa')
+                <x-responsive-nav-link :href="route('katalog.index')" :active="request()->routeIs('katalog.*')">
+                    Katalog
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('riwayat.index')" :active="request()->routeIs('riwayat.*')">
+                    Riwayat Pinjam
                 </x-responsive-nav-link>
             @endif
         </div>

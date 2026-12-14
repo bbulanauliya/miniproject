@@ -1,33 +1,41 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\AdminPeminjamanController;
 use App\Http\Controllers\BarangController;
+use App\Http\Controllers\KatalogController;
+use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SiswaPeminjamanController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
-*/
 Route::get('/', function () {
     return redirect()->route('login');
 });
+
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
-    Route::middleware(['auth', 'role:laboran'])->group(function () {
-    Route::resource('barang', BarangController::class);
-});
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+Route::middleware(['auth', 'role:laboran'])->group(function () {
+    Route::resource('barang', BarangController::class);
+
+    Route::get('/admin/peminjaman', [AdminPeminjamanController::class, 'index'])->name('admin.peminjaman');
+    Route::patch('/admin/peminjaman/{id}/approve', [AdminPeminjamanController::class, 'approve']);
+    Route::patch('/admin/peminjaman/{id}/reject', [AdminPeminjamanController::class, 'reject']);
+    Route::patch('/admin/peminjaman/{id}/return', [AdminPeminjamanController::class, 'returnItem']);
+    Route::get('/admin/laporan/pdf', [LaporanController::class, 'cetakPdf'])->name('laporan.pdf');
+});
+
+Route::middleware(['auth', 'role:siswa'])->group(function () {
+    Route::get('/katalog', [KatalogController::class, 'index'])->name('katalog.index');
+    Route::post('/peminjaman', [SiswaPeminjamanController::class, 'store'])->name('peminjaman.store');
+    Route::get('/riwayat-pinjam', [SiswaPeminjamanController::class, 'index'])->name('riwayat.index');
+});
+
+require __DIR__ . '/auth.php';

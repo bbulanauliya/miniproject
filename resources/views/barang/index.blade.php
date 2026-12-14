@@ -6,6 +6,10 @@
     <a href="{{ route('barang.create') }}" class="bg-blue-600 text-white px-4 py-2 rounded">+ Tambah Barang</a>
 </div>
 
+@if (session('success'))
+    <div class="bg-emerald-100 text-emerald-800 p-3 rounded mb-4">{{ session('success') }}</div>
+@endif
+
 <div class="overflow-x-auto bg-white rounded shadow">
     <table class="min-w-full text-sm">
         <thead class="bg-gray-100 text-left">

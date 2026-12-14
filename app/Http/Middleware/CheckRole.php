@@ -10,8 +10,9 @@ class CheckRole
 {
     public function handle(Request $request, Closure $next, string $role): Response
     {
-        if (!auth()->check() || auth()->user()->role !== $role) {
-            abort(403);
+        // Tolak kalau belum login atau rolenya tidak cocok
+        if ($request->user()?->role !== $role) {
+           abort(403, 'Login: ' . $request->user()?->email . ' | role: ' . $request->user()?->role . ' | butuh: ' . $role);;
         }
 
         return $next($request);
